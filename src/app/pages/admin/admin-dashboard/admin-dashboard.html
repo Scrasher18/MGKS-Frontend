@@ -1,0 +1,203 @@
+<ng-template #sidebarContent>
+  <div class="d-flex justify-content-between align-items-center mb-3 d-lg-none w-100">
+    <img src="assets/logo.png" alt="Logo MGKS" style="max-height: 35px; object-fit: contain;">
+    <button type="button" class="btn-close btn-close-white" (click)="toggleMobileMenu()"></button>
+  </div>
+
+  <div class="text-center py-4 border-bottom border-light border-opacity-10 d-none d-lg-block w-100">
+    <img src="assets/logo.png" alt="Logo MGKS" class="img-fluid" style="max-height: 70px; object-fit: contain;">
+  </div>
+
+  <div class="d-flex align-items-center gap-3 py-3 px-2 my-3 rounded-3 w-100" style="background-color: rgba(255, 255, 255, 0.05);">
+    <img src="assets/admnistrador.png" alt="Admin" style="width: 40px; height: 40px; object-fit: contain;">
+    <div class="overflow-hidden">
+      <h6 class="m-0 fw-bold text-truncate" style="color: #f4d068;">{{ username }}</h6>
+      <small class="text-white-50 small text-uppercase" style="font-size: 0.75rem; letter-spacing: 0.5px;">
+        {{ myRole === 'SUPERADMINISTRADOR' ? 'Super Admin' : 'Administrador' }}
+      </small>
+    </div>
+  </div>
+
+  <ul class="nav nav-pills flex-column mb-auto gap-2 w-100">
+    <li class="nav-item">
+      <a class="nav-link text-white d-flex align-items-center gap-3 py-2.5 px-3 rounded-3 sidebar-link"
+        style="cursor: pointer;" (click)="selectTab('resumen')" 
+        [style.background-color]="currentTab === 'resumen' ? 'rgba(255,255,255,0.1)' : 'transparent'">
+        <img src="assets/dashboard.png" alt="Dashboard" style="width: 20px; height: 20px; filter: brightness(0) invert(1);">
+        <span class="fw-medium">Dashboard</span>
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link text-white d-flex align-items-center gap-3 py-2.5 px-3 rounded-3 sidebar-link" 
+        style="cursor: pointer;" (click)="selectTab('tareaje')" 
+        [style.background-color]="currentTab === 'tareaje' ? 'rgba(255,255,255,0.1)' : 'transparent'">
+        <img src="assets/registrar-treaje.png" alt="Tareas" style="width: 20px; height: 20px; filter: brightness(0) invert(1); opacity: 0.7;">
+        <span class="fw-medium">Asignar Tareas</span>
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link text-white d-flex align-items-center gap-3 py-2.5 px-3 rounded-3 sidebar-link"
+        style="cursor: pointer;" (click)="selectTab('revision')" 
+        [style.background-color]="currentTab === 'revision' ? 'rgba(255,255,255,0.1)' : 'transparent'">
+        <img src="assets/dashboard.png" alt="Auditoría" style="width: 20px; height: 20px; filter: brightness(0) invert(1); opacity: 0.7;">
+        <span class="fw-medium">Auditar Asistencias</span>
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link text-white d-flex align-items-center gap-3 py-2.5 px-3 rounded-3 sidebar-link"
+        style="cursor: pointer;" (click)="selectTab('trabajadores')" 
+        [style.background-color]="currentTab === 'trabajadores' ? 'rgba(255,255,255,0.1)' : 'transparent'">
+        <img src="assets/users.png" alt="Trabajadores" style="width: 20px; height: 20px; filter: brightness(0) invert(1); opacity: 0.7;">
+        <span class="fw-medium">Trabajadores</span>
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link text-white d-flex align-items-center gap-3 py-2.5 px-3 rounded-3 sidebar-link"
+        style="cursor: pointer;" (click)="selectTab('empresas')" 
+        [style.background-color]="currentTab === 'empresas' ? 'rgba(255,255,255,0.1)' : 'transparent'">
+        <img src="assets/registrar-treaje.png" alt="Empresas" style="width: 20px; height: 20px; filter: brightness(0) invert(1); opacity: 0.7;">
+        <span class="fw-medium">Clientes / Empresas</span>
+      </a>
+    </li>
+  </ul>
+
+  <div class="pt-3 border-top border-light border-opacity-10 w-100 mt-4 mt-lg-auto">
+    <button type="button" class="btn btn-danger w-100 py-2.5 d-flex align-items-center justify-content-center gap-2 fw-semibold rounded-3 logout-btn" (click)="onLogout()">
+      <img src="assets/logout.png" alt="Logout" style="width: 18px; height: 18px; filter: brightness(0) invert(1);">
+      Cerrar Sesión
+    </button>
+  </div>
+</ng-template>
+
+<div class="d-flex" style="min-height: 100vh; background-color: #f4f6f9;">
+
+  <div class="d-none d-lg-flex flex-column align-items-center p-3 text-white sidebar-panel shadow" 
+       style="width: 280px; min-width: 280px; background-color: #1a237e;">
+    <ng-container *ngTemplateOutlet="sidebarContent"></ng-container>
+  </div>
+
+  <div class="d-lg-none flex-column align-items-center p-3 text-white position-fixed top-0 start-0 h-100 shadow-lg"
+       [class.d-flex]="isMobileMenuOpen"
+       [class.d-none]="!isMobileMenuOpen"
+       style="width: 280px; background-color: #1a237e; z-index: 1050; overflow-y: auto;">
+    <ng-container *ngTemplateOutlet="sidebarContent"></ng-container>
+  </div>
+
+  @if (isMobileMenuOpen) {
+    <div class="d-lg-none position-fixed top-0 start-0 w-100 h-100" 
+         style="background-color: rgba(0,0,0,0.5); z-index: 1040;" 
+         (click)="toggleMobileMenu()"></div>
+  }
+
+  <div class="flex-grow-1 d-flex flex-column w-100 min-vw-0" style="max-height: 100vh; overflow-y: auto;">
+
+    <div class="d-lg-none d-flex justify-content-between align-items-center bg-white p-3 shadow-sm sticky-top z-1 border-bottom">
+      <div class="d-flex align-items-center gap-2">
+        <span class="fs-4 fw-bolder" style="color: #1a368e !important; letter-spacing: -1px;">MGKS</span>
+      </div>
+      <button class="btn btn-light border-0 d-flex align-items-center justify-content-center p-2" (click)="toggleMobileMenu()">
+        <i class="bi bi-list fs-3"></i>
+      </button>
+    </div>
+
+    <div class="p-3 p-md-4 p-xl-5">
+
+      <header class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-3 mb-4 pb-3 border-bottom border-secondary border-opacity-10">
+        <div>
+          <h2 class="fw-bold text-dark m-0 fs-4 fs-sm-3 fs-md-2" style="letter-spacing: -0.5px;">
+            @if (currentTab === 'resumen') { Panel de Resumen }
+            @if (currentTab === 'tareaje') { Planificación de Tareas Diarias }
+            @if (currentTab === 'revision') { Control y Auditoría de Guardias }
+            @if (currentTab === 'trabajadores') { Gestión de Personal }
+            @if (currentTab === 'empresas') { Control Corporativo }
+          </h2>
+          <small class="text-muted fs-6 fw-light">Gestión operativa y control de asistencias</small>
+        </div>
+        <span class="badge px-3 py-2 rounded-pill fw-semibold shadow-sm" style="background-color: #1a368e; color: white; font-size: 0.85rem;">Sede Central</span>
+      </header>
+
+      <div class="row g-3 g-xl-4 mb-4 mb-xl-5">
+        <div class="col-12 col-sm-6 col-xl-4">
+          <div class="card border-0 shadow-sm rounded-4 bg-white p-3 border-start border-primary border-5 h-100 dashboard-card" 
+               (click)="selectTab('trabajadores')" 
+               role="button"
+               style="cursor: pointer; transition: transform 0.2s;">
+            <div class="card-body d-flex align-items-center justify-content-between p-2 p-sm-3">
+              <div>
+                <span class="text-muted text-uppercase small fw-bold">Trabajadores Activos</span>
+                <h2 class="fw-extrabold m-0 mt-1 text-dark">{{ listaTrabajadores.length }}</h2>
+              </div>
+              <div class="p-3 bg-primary bg-opacity-10 rounded-3">
+                <i class="bi bi-person-vcard-fill text-primary fs-3"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-4">
+          <div class="card border-0 shadow-sm rounded-4 bg-white p-3 border-start border-success border-5 h-100 dashboard-card"
+               (click)="selectTab('tareaje')" 
+               role="button"
+               style="cursor: pointer; transition: transform 0.2s;">
+            <div class="card-body d-flex align-items-center justify-content-between p-2 p-sm-3">
+              <div>
+                <span class="text-muted text-uppercase small fw-bold">Asignaciones Pendientes</span>
+                <h2 class="fw-extrabold m-0 mt-1 text-success">{{ tareasPendientes || 0 }}</h2>
+              </div>
+              <div class="p-3 bg-success bg-opacity-10 rounded-3">
+                <i class="bi bi-clipboard-check-fill text-success fs-3"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-12 col-xl-4">
+          <div class="card border-0 shadow-sm rounded-4 bg-white p-3 border-start border-danger border-5 h-100 dashboard-card"
+               (click)="selectTab('revision')" 
+               role="button"
+               style="cursor: pointer; transition: transform 0.2s;">
+            <div class="card-body d-flex align-items-center justify-content-between p-2 p-sm-3">
+              <div>
+                <span class="text-muted text-uppercase small fw-bold">Auditorías e Incidencias</span>
+                <h2 class="fw-extrabold m-0 mt-1 text-danger">{{ incidencias || 0 }}</h2>
+              </div>
+              <div class="p-3 bg-danger bg-opacity-10 rounded-3">
+                <i class="bi bi-shield-fill-exclamation text-danger fs-3"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      @if (currentTab === 'trabajadores') {
+        <app-gestion-trabajadores [myRole]="myRole"></app-gestion-trabajadores>
+      }
+
+      @if (currentTab === 'empresas') {
+        <app-gestion-empresas></app-gestion-empresas>
+      }
+
+      @if (currentTab === 'tareaje') {
+        <app-tarea-operativa></app-tarea-operativa>
+      }
+
+      @if (currentTab === 'revision') {
+        <app-tarea-revision></app-tarea-revision>
+      }
+
+      @if (currentTab === 'resumen') {
+      <div class="card border-0 shadow-sm rounded-4 bg-white">
+        <div class="card-header bg-white py-3 px-3 px-md-4 border-bottom border-secondary border-opacity-10">
+          <h5 class="m-0 fw-bold text-dark fs-5">Actividad Reciente</h5>
+        </div>
+        <div class="card-body p-3 p-md-4 text-center py-5">
+          <p class="text-muted m-0 fw-light fs-6 px-2">
+            Selecciona el módulo de <strong>Asignar Tareas</strong>, <strong>Auditar Asistencias</strong>, <strong>Trabajadores</strong> o <strong>Clientes / Empresas</strong> en el menú para empezar a operar el sistema.
+          </p>
+        </div>
+      </div>
+      }
+
+    </div>
+  </div>
+</div>
