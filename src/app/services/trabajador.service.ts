@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { Usuario } from '../models/usuario';
 
 @Injectable({
   providedIn: 'root'
@@ -10,26 +11,28 @@ export class TrabajadorService {
 
   constructor(private http: HttpClient) {}
 
-  private getAuthHeaders() {
-    const token = localStorage.getItem('token'); 
+  private getAuthHeaders(): HttpHeaders {
+    let token = '';
+    if (typeof window !== 'undefined') {
+      token = localStorage.getItem('token') || '';
+    }
     return new HttpHeaders({
       'Authorization': `Bearer ${token}`
     });
   }
 
-  listarTodo(): Observable<any[]> {
-    return this.http.get<any[]>(this.apiUrl, { headers: this.getAuthHeaders() });
+  listarTodo(): Observable<Usuario[]> {
+    return this.http.get<Usuario[]>(this.apiUrl, { headers: this.getAuthHeaders() });
   }
 
-  guardar(trabajador: any): Observable<string> {
+  guardar(trabajador: Usuario): Observable<string> {
     return this.http.post(this.apiUrl, trabajador, { 
       headers: this.getAuthHeaders(),
       responseType: 'text' 
     });
   }
 
- 
-  actualizar(dni: string, trabajador: any): Observable<string> {
+  actualizar(dni: string, trabajador: Usuario): Observable<string> {
     return this.http.put(`${this.apiUrl}/${dni}`, trabajador, {
       headers: this.getAuthHeaders(),
       responseType: 'text' 

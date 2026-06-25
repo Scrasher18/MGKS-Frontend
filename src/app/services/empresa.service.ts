@@ -1,12 +1,13 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { Cliente } from '../models/cliente';
+import { Sucursal } from '../models/sucursal';
 
 @Injectable({
   providedIn: 'root'
 })
 export class EmpresaService {
-
   private apiUrl = 'http://localhost:8080/api/empresas';
 
   constructor(private http: HttpClient) { }
@@ -21,18 +22,18 @@ export class EmpresaService {
     });
   }
 
-  listarTodo(): Observable<any[]> {
-    return this.http.get<any[]>(this.apiUrl, { headers: this.getAuthHeaders() });
+  listarTodo(): Observable<Cliente[]> {
+    return this.http.get<Cliente[]>(this.apiUrl, { headers: this.getAuthHeaders() });
   }
 
-  guardarCliente(cliente: any): Observable<string> {
+  guardarCliente(cliente: Cliente): Observable<string> {
     return this.http.post(this.apiUrl, cliente, { 
       headers: this.getAuthHeaders(), 
       responseType: 'text' 
     });
   }
 
-  agregarSucursal(clienteId: number, sucursal: any): Observable<string> {
+  agregarSucursal(clienteId: number, sucursal: Sucursal): Observable<string> {
     return this.http.post(`${this.apiUrl}/${clienteId}/sucursales`, sucursal, { 
       headers: this.getAuthHeaders(), 
       responseType: 'text' 

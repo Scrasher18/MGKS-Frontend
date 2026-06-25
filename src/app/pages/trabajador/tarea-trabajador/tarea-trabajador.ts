@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TareaOperativaService } from '../../../services/tarea-operativa.service';
 import { CloudinaryService } from '../../../services/cloudinary.service'; 
+import { TareaOperativa } from '../../../models/tarea-operativa';
 import Swal from 'sweetalert2';
 
 @Component({
@@ -16,7 +17,7 @@ export class TareaTrabajador implements OnInit {
 
   dniTrabajador: string = '';
   nombreTrabajador: string = '';
-  tareas: any[] = [];
+  tareas: TareaOperativa[] = [];
   
   tareaSeleccionadaId: number | null = null;
   inputUrlEvidencia: string = '';
@@ -42,16 +43,17 @@ export class TareaTrabajador implements OnInit {
     if (!this.dniTrabajador) return;
 
     this.tareaOperativaService.listarPorTrabajador(this.dniTrabajador).subscribe({
-      next: (data) => {
+      next: (data: TareaOperativa[]) => {
         this.tareas = data
-          .filter((t: any) => t.estado !== 'APROBADO')
-          .sort((a: any, b: any) => b.fecha.localeCompare(a.fecha));
+          .filter((t) => t.estado !== 'APROBADO')
+          .sort((a, b) => b.fecha.localeCompare(a.fecha));
       },
       error: (err) => console.error('Error al obtener tareas del operario:', err)
     });
   }
 
-  abrirModalEvidencia(id: number): void {
+  abrirModalEvidencia(id: number | undefined): void {
+    if (id === undefined) return;
     this.tareaSeleccionadaId = id;
     this.inputUrlEvidencia = '';
     this.inputObservaciones = '';
@@ -69,8 +71,9 @@ export class TareaTrabajador implements OnInit {
     }
   }
 
-  onFotoCapturada(event: any): void {
-    const file = event.target.files ? event.target.files[0] : null;
+  onFotoCapturada(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files ? input.files[0] : null;
     if (!file) return;
 
     if (!file.type.startsWith('image/')) {
@@ -148,7 +151,7 @@ export class TareaTrabajador implements OnInit {
     this.cloudinaryService.subirImagen(this.archivoSeleccionado!).subscribe({
       next: (secureUrl) => {
         this.tareaOperativaService.subirEvidencia(this.tareaSeleccionadaId!, secureUrl, this.inputObservaciones).subscribe({
-          next: (res) => {
+          next: () => {
             Swal.fire({
               icon: 'success',
               title: '¡Reporte Enviado!',
@@ -177,7 +180,7 @@ export class TareaTrabajador implements OnInit {
         Swal.fire({
           icon: 'error',
           title: 'Error de Red',
-          text: 'Hubo un problema subiendo la foto a la nube. Inténtalo  de nuevo.',
+          text: 'Hubo un problema subiendo la foto a la nube. Inténtalo de nuevo.',
           confirmButtonColor: '#1a368e'
         });
         this.isSubiendo = false;

@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms'; 
 import { Router } from '@angular/router';
-import { AuthService } from '../../../services/auth-service';
+import { AuthService } from '../../../services/auth.service';
 import Swal from 'sweetalert2';
 
 @Component({
@@ -13,12 +13,12 @@ import Swal from 'sweetalert2';
   styleUrl: './cambiar-password.css'
 })
 export class CambiarPassword {
-  username = '';
-  oldPassword = '';
-  newPassword = '';
-  isLoading = false;
-  showOldPassword = false;
-  showNewPassword = false;
+  username: string = '';
+  oldPassword: string = '';
+  newPassword: string = '';
+  isLoading: boolean = false;
+  showOldPassword: boolean = false;
+  showNewPassword: boolean = false;
 
   constructor(
     private authService: AuthService,
@@ -63,7 +63,7 @@ export class CambiarPassword {
           this.router.navigate(['/login']);
         });
       },
-      error: (err) => {
+      error: (err: any) => {
         this.isLoading = false;
         
         let mensajeError = 'Error de conexión con el servidor. Inténtalo más tarde.';

@@ -38,7 +38,7 @@
                 <span class="text-uppercase tracking-wider text-muted font-monospace d-block mb-1" style="font-size: 0.7rem; font-weight: 700;">Unidad Operativa</span>
                 <h5 class="fw-extrabold text-dark mb-3 text-truncate-2 d-flex align-items-start gap-2">
                   <i class="bi bi-building-fill text-secondary fs-5"></i> 
-                  {{ item.sucursal?.nombreSucursal || 'Sede No Especificada' }}
+                  {{ item.sucursal.nombreSucursal || 'Sede No Especificada' }}
                 </h5>
 
                 <div class="row g-2 mb-3 bg-light p-2.5 rounded-3 text-center border border-secondary border-opacity-10">
@@ -119,11 +119,11 @@
       <div class="p-4 bg-light">
         <div class="mb-4 text-center">
           <label class="form-label text-secondary small fw-bold d-block text-start mb-2">Foto de Evidencia / Asistencia</label>
-          <input type="file" accept="image/*" capture="environment" id="cameraInput" class="d-none" (change)="onFotoCapturada($event)" [disabled]="isSubiendo">
+          <input type="file" accept="image/*" capture="environment" #cameraInput class="d-none" (change)="onFotoCapturada($event)" [disabled]="isSubiendo">
           
           @if (!inputUrlEvidencia) {
             <button type="button" class="btn btn-outline-primary py-4 px-3 w-100 rounded-4 border-2 border-dashed d-flex flex-column align-items-center justify-content-center gap-2" 
-                    onclick="document.getElementById('cameraInput').click()" [disabled]="isSubiendo" style="min-height: 180px; background-color: #f8fafc;">
+                    (click)="cameraInput.click()" [disabled]="isSubiendo" style="min-height: 180px; background-color: #f8fafc;">
               <i class="bi bi-camera fs-1"></i>
               <span class="fw-bold text-dark">Abrir Cámara y Tomar Foto</span>
               <span class="text-muted small">Se usará la cámara trasera de tu dispositivo</span>

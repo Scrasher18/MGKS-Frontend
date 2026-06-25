@@ -132,9 +132,9 @@
             @for (tarea of tareasCreadasDelDia; track tarea.id) {
               <tr>
                 <td class="text-start fw-bold text-dark ps-4">
-                  {{ tarea.usuario?.nombre }} {{ tarea.usuario?.apellidos }}
+                  {{ tarea.usuario.nombre }} {{ tarea.usuario.apellidos }}
                   <div class="text-muted small fw-normal d-flex align-items-center gap-1 mt-1">
-                    <i class="bi bi-person-vcard"></i> {{ tarea.usuario?.dni }}
+                    <i class="bi bi-person-vcard"></i> {{ tarea.usuario.dni }}
                   </div>
                 </td>
                 <td><span class="badge bg-light text-dark border px-3 py-1.5 rounded-pill fw-semibold"><i class="bi" [ngClass]="tarea.turno === 'DIA' ? 'bi-sun text-warning' : 'bi-moon-stars text-primary'"></i> {{ tarea.turno }}</span></td>

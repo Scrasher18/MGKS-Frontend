@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms'; 
 import { Router } from '@angular/router';
-import { AuthService } from '../../../services/auth-service';
+import { AuthService } from '../../../services/auth.service';
 import Swal from 'sweetalert2';
 
 @Component({
@@ -61,7 +61,7 @@ export class Login {
           this.router.navigate(['/dashboard']);
         });
       },
-      error: (err) => {
+      error: (err: any) => {
         this.isLoading = false;
         
         let mensajeError = 'Error de conexión con el servidor. Inténtalo más tarde.';

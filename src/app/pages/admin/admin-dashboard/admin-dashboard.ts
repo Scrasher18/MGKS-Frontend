@@ -2,18 +2,21 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { AuthService } from '../../../services/auth-service';
+import { AuthService } from '../../../services/auth.service';
 import { TrabajadorService } from '../../../services/trabajador.service';
 import { TareaOperativaService } from '../../../services/tarea-operativa.service';
 import { GestionEmpresas } from '../gestion-empresas/gestion-empresas';
+import { Sidebar } from '../../../shared/sidebar/sidebar';
 import { GestionTrabajadores } from '../../admin/gestion-trabajadores/gestion-trabajadores';
-import { TareaOperativa } from '../tarea-operativa/tarea-operativa';
+import { TareaOperativa as TareaOperativaComponent } from '../tarea-operativa/tarea-operativa';
 import { TareaRevision } from '../../admin/tarea-revision/tarea-revision';
+import { Usuario } from '../../../models/usuario';
+import { TareaOperativa } from '../../../models/tarea-operativa';
 
 @Component({
   selector: 'app-admin-dashboard',
   standalone: true,
-  imports: [CommonModule, FormsModule, GestionEmpresas, GestionTrabajadores, TareaOperativa, TareaRevision],
+  imports: [CommonModule, FormsModule, GestionEmpresas, GestionTrabajadores, TareaOperativaComponent, TareaRevision, Sidebar],
   templateUrl: './admin-dashboard.html',
   styleUrl: './admin-dashboard.css'
 })
@@ -21,8 +24,8 @@ export class AdminDashboardComponent implements OnInit {
   username: string = 'Administrador';
   myRole: string = '';
   currentTab: string = 'resumen';
-  listaTrabajadores: any[] = [];
-  tareasTotales: any[] = [];
+  listaTrabajadores: Usuario[] = [];
+  tareasTotales: TareaOperativa[] = [];
   isMobileMenuOpen: boolean = false;
 
   constructor(
@@ -54,6 +57,17 @@ export class AdminDashboardComponent implements OnInit {
 
   get incidencias() {
     return this.tareasTotales.filter(t => t.estado === 'RECHAZADO' || t.estado === 'FALTA').length;
+  }
+
+  getTituloActual(): string {
+    const titulos: { [key: string]: string } = {
+      'resumen': 'Panel de Resumen',
+      'tareaje': 'Planificación de Tareas Diarias',
+      'revision': 'Control y Auditoría de Guardias',
+      'trabajadores': 'Gestión de Personal',
+      'empresas': 'Control Corporativo'
+    };
+    return titulos[this.currentTab] || 'Dashboard';
   }
 
   selectTab(tab: string): void {

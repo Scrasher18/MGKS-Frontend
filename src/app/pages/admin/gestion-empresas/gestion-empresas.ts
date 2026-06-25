@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { EmpresaService } from '../../../services/empresa.service';
+import { Cliente } from '../../../models/cliente';
+import { Sucursal } from '../../../models/sucursal';
 import Swal from 'sweetalert2';
 
 @Component({
@@ -14,21 +16,22 @@ import Swal from 'sweetalert2';
 export class GestionEmpresas implements OnInit {
 
   subTabEmpresa: string = 'lista';
-  listaEmpresas: any[] = [];
+  listaEmpresas: Cliente[] = [];
 
-  nuevoCliente = {
+  nuevoCliente: Cliente = {
     ruc: '',
     razonSocial: '',
-    sucursales: [] as any[]
+    sucursales: []
   };
 
-  nuevaSucursalTemporal = {
+  nuevaSucursalTemporal: Sucursal = {
     nombreSucursal: '',
     direccion: ''
   };
 
-  empresaSeleccionada: any = null;
-  nuevaSedeIndividual = {
+  empresaSeleccionada: Cliente | null = null;
+  
+  nuevaSedeIndividual: Sucursal = {
     nombreSucursal: '',
     direccion: ''
   };
@@ -59,6 +62,9 @@ export class GestionEmpresas implements OnInit {
         confirmButtonColor: '#1a368e'
       });
       return;
+    }
+    if (!this.nuevoCliente.sucursales) {
+      this.nuevoCliente.sucursales = [];
     }
     this.nuevoCliente.sucursales.push({ ...this.nuevaSucursalTemporal });
     this.nuevaSucursalTemporal.nombreSucursal = '';
@@ -100,7 +106,7 @@ export class GestionEmpresas implements OnInit {
     });
   }
 
-  onGestionarSucursales(empresa: any): void {
+  onGestionarSucursales(empresa: Cliente): void {
     this.empresaSeleccionada = JSON.parse(JSON.stringify(empresa));
     this.isModalOpen = true;
     if (typeof window !== 'undefined') {
@@ -116,7 +122,7 @@ export class GestionEmpresas implements OnInit {
   }
 
   onAgregarSedeSuela(): void {
-    if (!this.nuevaSedeIndividual.nombreSucursal.trim() || !this.nuevaSedeIndividual.direccion.trim()) {
+    if (!this.nuevaSedeIndividual.nombreSucursal.trim() || !this.nuevaSedeIndividual.direccion.trim() || !this.empresaSeleccionada?.id) {
       Swal.fire({
         icon: 'warning',
         title: 'Campos incompletos',
@@ -151,7 +157,9 @@ export class GestionEmpresas implements OnInit {
     });
   }
 
-  onEliminarSede(sucursalId: number): void {
+  onEliminarSede(sucursalId: number | undefined): void {
+    if (!sucursalId) return;
+
     Swal.fire({
       title: '¿Eliminar Sucursal?',
       text: '¿Estás seguro de que deseas eliminar esta sucursal del sistema?',
@@ -178,10 +186,12 @@ export class GestionEmpresas implements OnInit {
           },
           error: (err) => {
             Swal.fire({
+              
               icon: 'error',
               title: 'Error',
               text: 'Ocurrió un error al intentar eliminar la sucursal.',
               confirmButtonColor: '#1a368e'
+              
             });
           }
         });
@@ -189,7 +199,9 @@ export class GestionEmpresas implements OnInit {
     });
   }
 
-  onEliminarClienteCorporativo(clienteId: number): void {
+  onEliminarClienteCorporativo(clienteId: number | undefined): void {
+    if (!clienteId) return;
+
     Swal.fire({
       title: '¿Eliminar Cliente Corporativo?',
       text: 'Se borrarán también todas sus sucursales vinculadas. Esta acción no se puede deshacer.',
@@ -230,9 +242,11 @@ export class GestionEmpresas implements OnInit {
     this.empresaService.listarTodo().subscribe({
       next: (data) => {
         this.listaEmpresas = data;
-        const actualizada = data.find((e: any) => e.id === this.empresaSeleccionada.id);
-        if (actualizada) {
-          this.empresaSeleccionada = JSON.parse(JSON.stringify(actualizada));
+        if (this.empresaSeleccionada && this.empresaSeleccionada.id) {
+          const actualizada = data.find((e: Cliente) => e.id === this.empresaSeleccionada!.id);
+          if (actualizada) {
+            this.empresaSeleccionada = JSON.parse(JSON.stringify(actualizada));
+          }
         }
       }
     });

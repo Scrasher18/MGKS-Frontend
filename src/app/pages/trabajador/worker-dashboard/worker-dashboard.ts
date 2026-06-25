@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TareaTrabajador } from "../tarea-trabajador/tarea-trabajador";
 
-
 @Component({
   selector: 'app-worker-dashboard',
   standalone: true, 

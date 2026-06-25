@@ -7,13 +7,10 @@ import { map } from 'rxjs/operators';
   providedIn: 'root'
 })
 export class CloudinaryService {
-
   private cloudinaryUrl = 'https://api.cloudinary.com/v1_1/dbfsquvce/image/upload';
-  
   private uploadPreset = 'mgks_preset';
 
   constructor(private http: HttpClient) { }
-
 
   subirImagen(file: File): Observable<string> {
     const formData = new FormData();
@@ -21,9 +18,7 @@ export class CloudinaryService {
     formData.append('upload_preset', this.uploadPreset);
 
     return this.http.post<any>(this.cloudinaryUrl, formData).pipe(
-      map(response => {
-        return response.secure_url;
-      })
+      map(response => response.secure_url)
     );
   }
 }

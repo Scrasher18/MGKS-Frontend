@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { TareaOperativa } from '../models/tarea-operativa';
 
 export interface EvidenciaRequest {
   url: string;
@@ -11,7 +12,6 @@ export interface EvidenciaRequest {
   providedIn: 'root'
 })
 export class TareaOperativaService {
-
   private apiUrl = 'http://localhost:8080/api/tareas-operativas';
 
   constructor(private http: HttpClient) { }
@@ -26,21 +26,21 @@ export class TareaOperativaService {
     });
   }
 
-  listarTodo(): Observable<any[]> {
-    return this.http.get<any[]>(`${this.apiUrl}/all`, { headers: this.getAuthHeaders() });
+  listarTodo(): Observable<TareaOperativa[]> {
+    return this.http.get<TareaOperativa[]>(`${this.apiUrl}/all`, { headers: this.getAuthHeaders() });
   }
 
-  asignarTarea(tarea: any): Observable<any> {
+  asignarTarea(tarea: TareaOperativa): Observable<any> {
     return this.http.post(`${this.apiUrl}/asignar`, tarea, { headers: this.getAuthHeaders() });
   }
 
-  listarPorTrabajador(dni: string): Observable<any[]> {
-    return this.http.get<any[]>(`${this.apiUrl}/trabajador/${dni}`, { headers: this.getAuthHeaders() });
+  listarPorTrabajador(dni: string): Observable<TareaOperativa[]> {
+    return this.http.get<TareaOperativa[]>(`${this.apiUrl}/trabajador/${dni}`, { headers: this.getAuthHeaders() });
   }
 
-  listarParaRevision(fecha: string): Observable<any[]> {
+  listarParaRevision(fecha: string): Observable<TareaOperativa[]> {
     const params = new HttpParams().set('fecha', fecha);
-    return this.http.get<any[]>(`${this.apiUrl}/revision`, { headers: this.getAuthHeaders(), params });
+    return this.http.get<TareaOperativa[]>(`${this.apiUrl}/revision`, { headers: this.getAuthHeaders(), params });
   }
 
   resolverTarea(id: number, estado: string): Observable<any> {

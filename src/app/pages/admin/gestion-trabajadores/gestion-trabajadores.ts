@@ -2,6 +2,7 @@ import { Component, OnInit, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TrabajadorService } from '../../../services/trabajador.service';
+import { Usuario } from '../../../models/usuario';
 import Swal from 'sweetalert2';
 
 @Component({
@@ -17,10 +18,10 @@ export class GestionTrabajadores implements OnInit {
 
   subTab: string = 'lista';
   searchText: string = '';
-  listaTrabajadores: any[] = [];
+  listaTrabajadores: Usuario[] = [];
   isEditing: boolean = false;
 
-  newWorker = {
+  newWorker: Usuario = {
     dni: '', nombre: '', apellidos: '', telefono: '',
     sueldoBase: 0, rol: 'TRABAJADOR', banco: '',
     numeroCuenta: '', password: ''
@@ -39,10 +40,10 @@ export class GestionTrabajadores implements OnInit {
     });
   }
 
-  get trabajadoresFiltrados(): any[] {
+  get trabajadoresFiltrados(): Usuario[] {
     if (!this.listaTrabajadores || this.listaTrabajadores.length === 0) return [];
 
-    let listaFiltradaPorRol: any[] = [];
+    let listaFiltradaPorRol: Usuario[] = [];
     const miRolLimpio = this.myRole ? this.myRole.toUpperCase().trim() : '';
 
     if (miRolLimpio === 'ADMINISTRADOR') {
@@ -65,7 +66,7 @@ export class GestionTrabajadores implements OnInit {
     });
   }
 
-  onEditWorker(trabajador: any): void {
+  onEditWorker(trabajador: Usuario): void {
     this.isEditing = true;
     this.subTab = 'agregar';
     this.newWorker = {

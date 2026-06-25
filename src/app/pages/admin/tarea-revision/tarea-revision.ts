@@ -3,6 +3,9 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TareaOperativaService } from '../../../services/tarea-operativa.service';
 import { EmpresaService } from '../../../services/empresa.service';
+import { TareaOperativa } from '../../../models/tarea-operativa';
+import { Sucursal } from '../../../models/sucursal';
+import { Cliente } from '../../../models/cliente';
 import Swal from 'sweetalert2';
 
 @Component({
@@ -17,10 +20,10 @@ export class TareaRevision implements OnInit {
   fechaFiltro: string = '';
   sucursalSeleccionadaId: number | null = null;
   
-  sucursales: any[] = [];
+  sucursales: Sucursal[] = [];
 
-  tareasFiltradas: any[] = [];
-  tareaEnModal: any = null;
+  tareasFiltradas: TareaOperativa[] = [];
+  tareaEnModal: TareaOperativa | null = null;
   mostrarModal: boolean = false;
 
   constructor(
@@ -38,9 +41,9 @@ export class TareaRevision implements OnInit {
 
   cargarSucursalesDesdeBD(): void {
     this.empresaService.listarTodo().subscribe({
-      next: (empresas) => {
+      next: (empresas: Cliente[]) => {
         this.sucursales = [];
-        empresas.forEach((emp: any) => {
+        empresas.forEach((emp: Cliente) => {
           if (emp.sucursales && emp.sucursales.length > 0) {
             this.sucursales.push(...emp.sucursales);
           }
@@ -56,9 +59,9 @@ export class TareaRevision implements OnInit {
     if (!this.fechaFiltro) return;
 
     this.tareaService.listarParaRevision(this.fechaFiltro).subscribe({
-      next: (data) => {
+      next: (data: TareaOperativa[]) => {
         if (this.sucursalSeleccionadaId) {
-          this.tareasFiltradas = data.filter((t: any) => t.sucursal?.id === Number(this.sucursalSeleccionadaId));
+          this.tareasFiltradas = data.filter((t: TareaOperativa) => t.sucursal?.id === Number(this.sucursalSeleccionadaId));
         } else {
           this.tareasFiltradas = data;
         }
@@ -78,7 +81,7 @@ export class TareaRevision implements OnInit {
     });
   }
 
-  abrirModal(tarea: any): void {
+  abrirModal(tarea: TareaOperativa): void {
     this.tareaEnModal = { ...tarea };
     this.mostrarModal = true;
     if (typeof window !== 'undefined') {
@@ -95,7 +98,7 @@ export class TareaRevision implements OnInit {
   }
 
   resolver(estado: string): void {
-    if (!this.tareaEnModal) return;
+    if (!this.tareaEnModal || !this.tareaEnModal.id) return;
 
     const esAprobacion = estado === 'APROBADO';
 
@@ -119,7 +122,7 @@ export class TareaRevision implements OnInit {
           }
         });
 
-        this.tareaService.resolverTarea(this.tareaEnModal.id, estado).subscribe({
+        this.tareaService.resolverTarea(this.tareaEnModal!.id!, estado).subscribe({
           next: () => {
             Swal.fire({
               icon: 'success',

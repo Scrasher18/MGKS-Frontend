@@ -4,6 +4,10 @@ import { FormsModule } from '@angular/forms';
 import { TareaOperativaService } from '../../../services/tarea-operativa.service';
 import { TrabajadorService } from '../../../services/trabajador.service';
 import { EmpresaService } from '../../../services/empresa.service';
+import { Usuario } from '../../../models/usuario';
+import { Cliente } from '../../../models/cliente';
+import { Sucursal } from '../../../models/sucursal';
+import { TareaOperativa as TareaOperativaModel } from '../../../models/tarea-operativa';
 import Swal from 'sweetalert2';
 
 @Component({
@@ -23,10 +27,10 @@ export class TareaOperativa implements OnInit {
   horasAsignadas: string = '12';
   tipoPuestoSeleccionado: string = 'SALA';
 
-  listaUsuarios: any[] = [];
-  listaEmpresas: any[] = [];
-  sucursalesFiltradas: any[] = [];
-  tareasCreadasDelDia: any[] = [];
+  listaUsuarios: (Usuario & { seleccionado?: boolean })[] = [];
+  listaEmpresas: Cliente[] = [];
+  sucursalesFiltradas: Sucursal[] = [];
+  tareasCreadasDelDia: TareaOperativaModel[] = [];
 
   tiposPuesto: string[] = [
     'OBRAS', 'SALAS_DE_VENTA', 'ALMACENES', 'FABRICAS',
@@ -47,24 +51,24 @@ export class TareaOperativa implements OnInit {
 
   cargarDatosIniciales(): void {
     this.trabajadorService.listarTodo().subscribe({
-      next: (data) => {
+      next: (data: Usuario[]) => {
         this.listaUsuarios = data
-          .filter((u: any) => u.rol === 'TRABAJADOR')
-          .map((u: any) => ({ ...u, seleccionado: false }));
+          .filter((u: Usuario) => u.rol === 'TRABAJADOR')
+          .map((u: Usuario) => ({ ...u, seleccionado: false }));
       },
-      error: (err: any) => console.error('Error al cargar operarios:', err)
+      error: (err) => console.error('Error al cargar operarios:', err)
     });
 
     this.empresaService.listarTodo().subscribe({
-      next: (data) => this.listaEmpresas = data,
-      error: (err: any) => console.error('Error al cargar empresas:', err)
+      next: (data: Cliente[]) => this.listaEmpresas = data,
+      error: (err) => console.error('Error al cargar empresas:', err)
     });
   }
 
   onEmpresaChange(): void {
     this.sucursalSeleccionadaId = null;
     const empresa = this.listaEmpresas.find(e => e.id === Number(this.empresaSeleccionadaId));
-    this.sucursalesFiltradas = empresa ? empresa.sucursales : [];
+    this.sucursalesFiltradas = empresa && empresa.sucursales ? empresa.sucursales : [];
     this.tareasCreadasDelDia = [];
   }
 
@@ -75,15 +79,15 @@ export class TareaOperativa implements OnInit {
     }
 
     this.tareaOperativaService.listarParaRevision(this.fechaSeleccionada).subscribe({
-      next: (data) => {
-        this.tareasCreadasDelDia = data.filter((t: any) => t.sucursal?.id === Number(this.sucursalSeleccionadaId));
+      next: (data: TareaOperativaModel[]) => {
+        this.tareasCreadasDelDia = data.filter((t: TareaOperativaModel) => t.sucursal?.id === Number(this.sucursalSeleccionadaId));
       },
-      error: (err: any) => console.error('Error al cargar tareas diarias:', err)
+      error: (err) => console.error('Error al cargar tareas diarias:', err)
     });
   }
 
-  toggleTodosLosTrabajadores(event: any): void {
-    const checked = event.target.checked;
+  toggleTodosLosTrabajadores(event: Event): void {
+    const checked = (event.target as HTMLInputElement).checked;
     this.listaUsuarios.forEach(u => u.seleccionado = checked);
   }
 
@@ -128,16 +132,17 @@ export class TareaOperativa implements OnInit {
         turno: this.turnoSeleccionado,
         horasAsignadas: this.horasAsignadas,
         tipoPuesto: this.tipoPuestoSeleccionado,
-        usuario: { dni: trabajador.dni },
-        sucursal: { id: Number(this.sucursalSeleccionadaId) }
-      };
+        estado: 'PENDIENTE',
+        usuario: { dni: trabajador.dni } as Usuario,
+        sucursal: { id: Number(this.sucursalSeleccionadaId) } as Sucursal
+      } as TareaOperativaModel;
 
       this.tareaOperativaService.asignarTarea(nuevaTarea).subscribe({
         next: () => {
           completados++;
           this.verificarFinAsignacion(completados, errores, seleccionados.length);
         },
-        error: (err: any) => {
+        error: (err) => {
           console.error(err);
           errores++;
           completados++;

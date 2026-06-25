@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms'; 
 import { Router } from '@angular/router';
-import { AuthService } from '../../services/auth-service';
+import { AuthService } from '../../services/auth.service';
 import { AdminDashboardComponent } from '../../pages/admin/admin-dashboard/admin-dashboard';
 import { WorkerDashboardComponent } from '../../pages/trabajador/worker-dashboard/worker-dashboard';
 
