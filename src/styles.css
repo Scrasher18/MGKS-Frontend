@@ -1,1 +1,67 @@
 @import "bootstrap-icons/font/bootstrap-icons.css";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --bg-tactico: #0B1B3D;       
+    --bg-app: #F4F6F9;           
+    --dorado-mgks: #F5A623;      
+    --dorado-hover: #d98f1a;     
+    --texto-oscuro: #1E1E2F;
+    --texto-secundario: #64748B;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-app);
+    color: var(--texto-oscuro);
+    margin: 0;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04); 
+    background-color: #ffffff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+
+.btn-golden {
+    background-color: var(--dorado-mgks);
+    color: #ffffff;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px; 
+    padding: 0.5rem 1.25rem;
+    box-shadow: 0 4px 6px rgba(245, 166, 35, 0.25);
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-golden:hover {
+    background-color: var(--dorado-hover);
+    color: #ffffff;
+    transform: translateY(-2px); 
+    box-shadow: 0 6px 12px rgba(245, 166, 35, 0.35);
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-app); 
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: rgba(11, 27, 61, 0.2); 
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--dorado-mgks); 
+}

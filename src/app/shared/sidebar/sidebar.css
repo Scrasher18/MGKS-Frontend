@@ -1,0 +1,37 @@
+.user-profile-card {
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background-color 0.3s ease;
+}
+
+.user-profile-card:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.drop-shadow-logo {
+  filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.3));
+}
+
+.nav-mgks .nav-link {
+  cursor: pointer;
+  opacity: 0.7; 
+  transition: all 0.2s ease-in-out;
+}
+
+.nav-mgks .nav-link:hover {
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.05);
+  transform: translateX(4px);
+}
+
+.nav-mgks .nav-link.active-tab {
+  opacity: 1;
+  background-color: rgba(245, 166, 35, 0.1) !important; 
+  border-left: 4px solid var(--dorado-mgks);
+  color: var(--dorado-mgks) !important;
+  transform: translateX(0); 
+}
+
+.nav-mgks .nav-link.active-tab .nav-icon {
+  color: var(--dorado-mgks);
+}

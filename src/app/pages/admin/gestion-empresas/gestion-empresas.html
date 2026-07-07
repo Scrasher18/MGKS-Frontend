@@ -1,18 +1,19 @@
-<div class="card border-0 shadow-sm rounded-4 bg-white animate-fade-in">
+<div class="card border-0 rounded-4 bg-white animate-fade-in shadow-sm">
   <div class="card-header bg-white py-3 px-3 px-md-4 border-bottom border-secondary border-opacity-10 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
-    <h5 class="m-0 fw-bold text-dark d-flex align-items-center gap-2">
-      <i class="bi bi-buildings text-primary"></i> Módulo de Clientes Corporativos
+    <h5 class="m-0 fw-bold d-flex align-items-center gap-2" style="color: var(--bg-tactico);">
+      <i class="bi bi-buildings"></i> Módulo de Clientes Corporativos
     </h5>
-    <div class="btn-group rounded-2 overflow-hidden shadow-sm w-100 w-sm-auto flex-wrap flex-sm-nowrap">
-      <button type="button" class="btn btn-sm px-3 fw-semibold w-100 w-sm-auto"
-        [class.btn-primary]="subTabEmpresa === 'lista'"
-        [class.btn-light]="subTabEmpresa !== 'lista'"
+    
+    <div class="btn-group rounded-3 overflow-hidden shadow-sm w-100 w-sm-auto flex-wrap flex-sm-nowrap" style="border: 1px solid rgba(11, 27, 61, 0.1);">
+      <button type="button" class="btn btn-sm px-4 py-2 fw-semibold w-100 w-sm-auto transition-all"
+        [style.background-color]="subTabEmpresa === 'lista' ? 'var(--bg-tactico)' : '#ffffff'"
+        [style.color]="subTabEmpresa === 'lista' ? '#ffffff' : 'var(--texto-secundario)'"
         (click)="resetFormularioEmpresa()">
         <i class="bi bi-list-ul me-1"></i> Ver Lista
       </button>
-      <button type="button" class="btn btn-sm px-3 fw-semibold w-100 w-sm-auto"
-        [class.btn-primary]="subTabEmpresa === 'agregar'"
-        [class.btn-light]="subTabEmpresa !== 'agregar'"
+      <button type="button" class="btn btn-sm px-4 py-2 fw-semibold w-100 w-sm-auto transition-all"
+        [style.background-color]="subTabEmpresa === 'agregar' ? 'var(--bg-tactico)' : '#ffffff'"
+        [style.color]="subTabEmpresa === 'agregar' ? '#ffffff' : 'var(--texto-secundario)'"
         (click)="subTabEmpresa = 'agregar'">
         <i class="bi bi-plus-lg me-1"></i> Registrar Empresa
       </button>
@@ -20,49 +21,48 @@
   </div>
 
   <div class="card-body p-3 p-md-4">
+    
     @if (subTabEmpresa === 'lista') {
-    <div class="table-responsive">
+    <div class="table-responsive rounded-3 border border-secondary border-opacity-10">
       <table class="table table-hover align-middle mb-0" style="min-width: 800px;">
-        <thead class="table-light text-uppercase opacity-75" style="font-size: 0.75rem; letter-spacing: 0.5px;">
+        <thead style="background-color: var(--bg-app); font-size: 0.75rem; letter-spacing: 0.5px;" class="text-uppercase text-secondary">
           <tr>
-            <th class="ps-4">RUC</th>
-            <th>Razón Social (Cliente Madre)</th>
-            <th>Sucursales Registradas en Sistema</th>
-            <th class="text-end pe-4">Acciones</th>
+            <th class="ps-4 py-3 border-0">RUC</th>
+            <th class="py-3 border-0">Razón Social (Cliente Madre)</th>
+            <th class="py-3 border-0">Sucursales Registradas</th>
+            <th class="text-end pe-4 py-3 border-0">Acciones</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody class="border-top-0">
           @for (empresa of listaEmpresas; track empresa.id) {
           <tr>
-            <td class="ps-4 fw-bold text-secondary">{{ empresa.ruc }}</td>
-            <td class="fw-bold text-dark fs-6">{{ empresa.razonSocial }}</td>
+            <td class="ps-4 fw-bold text-secondary font-monospace">{{ empresa.ruc }}</td>
+            <td class="fw-bold fs-6" style="color: var(--bg-tactico);">{{ empresa.razonSocial }}</td>
             <td>
               <div class="d-flex flex-wrap gap-2 py-1">
                 @for (sede of empresa.sucursales; track sede.id) {
-                <span class="badge bg-light text-dark border px-2.5 py-1.5 rounded-3 fw-medium shadow-sm d-flex align-items-center gap-1"
-                  style="font-size: 0.8rem;">
-                  <i class="bi bi-geo-alt-fill text-danger"></i> {{ sede.nombreSucursal }}
-                  <span class="text-muted fw-light d-none d-lg-inline">({{ sede.direccion }})</span>
+                <span class="badge border px-2.5 py-1.5 rounded-3 fw-medium d-flex align-items-center gap-1"
+                  style="background-color: rgba(245, 166, 35, 0.08); border-color: rgba(245, 166, 35, 0.2) !important; color: #b37300; font-size: 0.8rem;">
+                  <i class="bi bi-geo-alt-fill"></i> {{ sede.nombreSucursal }}
                 </span>
                 } @empty {
                 <span class="text-muted fw-light d-flex align-items-center gap-1" style="font-size: 0.75rem;">
-                  <i class="bi bi-exclamation-triangle-fill text-warning"></i> Sin sucursales registradas.
+                  <i class="bi bi-exclamation-triangle-fill text-warning"></i> Sin sucursales.
                 </span>
                 }
               </div>
             </td>
             <td class="text-end pe-4">
-              <button type="button"
-                class="btn btn-sm btn-outline-primary fw-semibold px-3 rounded-2 text-nowrap d-flex align-items-center justify-content-center ms-auto gap-1"
+              <button type="button" class="btn btn-sm btn-golden fw-semibold px-3 text-nowrap d-inline-flex align-items-center justify-content-center gap-1"
                 (click)="onGestionarSucursales(empresa)">
-                <i class="bi bi-gear-fill"></i> Gestionar Sedes
+                <i class="bi bi-gear-fill"></i> Sedes
               </button>
             </td>
           </tr>
           } @empty {
           <tr>
             <td colspan="4" class="text-center py-5 text-muted fw-light">
-              <i class="bi bi-building-slash fs-1 d-block mb-3 opacity-50"></i>
+              <i class="bi bi-building-slash fs-1 d-block mb-3 opacity-25"></i>
               No hay empresas corporativas registradas en el sistema MGKS.
             </td>
           </tr>
@@ -74,68 +74,60 @@
 
     @if (subTabEmpresa === 'agregar') {
     <form (ngSubmit)="onAddCompany()" autocomplete="off" class="px-2 py-1">
-      <h5 class="fw-bold mb-4 d-flex align-items-center gap-2" style="color: #1a368e;">
-        <i class="bi bi-building-add"></i> Registrar Empresa y Puntos Operativos
+      <h5 class="fw-bold mb-4 d-flex align-items-center gap-2" style="color: var(--bg-tactico);">
+        <i class="bi bi-building-add text-muted"></i> Datos de la Nueva Empresa
       </h5>
       <div class="row g-4">
         <div class="col-12 col-md-6">
-          <label class="form-label fw-semibold text-secondary small">RUC de la Empresa</label>
-          <div class="input-group">
-            <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-upc-scan"></i></span>
-            <input type="text" class="form-control bg-light py-2.5 border-start-0 ps-0"
-              [(ngModel)]="nuevoCliente.ruc" name="ruc"
-              maxlength="11" placeholder="Ej. 20100200304" required>
+          <label class="form-label fw-semibold text-secondary small mb-1">RUC de la Empresa</label>
+          <div class="input-group shadow-sm rounded-3 overflow-hidden">
+            <span class="input-group-text bg-white border-end-0 text-muted border-secondary border-opacity-25"><i class="bi bi-upc-scan"></i></span>
+            <input type="text" class="form-control bg-white py-2.5 border-start-0 ps-0 border-secondary border-opacity-25 shadow-none font-monospace"
+              [(ngModel)]="nuevoCliente.ruc" name="ruc" maxlength="11" placeholder="Ej. 20100200304" required>
           </div>
         </div>
         <div class="col-12 col-md-6">
-          <label class="form-label fw-semibold text-secondary small">Razón Social</label>
-          <div class="input-group">
-            <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-card-heading"></i></span>
-            <input type="text" class="form-control bg-light py-2.5 border-start-0 ps-0"
-              [(ngModel)]="nuevoCliente.razonSocial" name="razonSocial"
-              placeholder="Ej. NORKYS S.A.C." required>
+          <label class="form-label fw-semibold text-secondary small mb-1">Razón Social</label>
+          <div class="input-group shadow-sm rounded-3 overflow-hidden">
+            <span class="input-group-text bg-white border-end-0 text-muted border-secondary border-opacity-25"><i class="bi bi-card-heading"></i></span>
+            <input type="text" class="form-control bg-white py-2.5 border-start-0 ps-0 border-secondary border-opacity-25 shadow-none"
+              [(ngModel)]="nuevoCliente.razonSocial" name="razonSocial" placeholder="Ej. NORKYS S.A.C." required>
           </div>
         </div>
       </div>
 
-      <div class="card border border-secondary border-opacity-10 rounded-4 my-4 bg-light bg-opacity-25 shadow-none">
+      <div class="card border-0 rounded-4 my-4" style="background-color: rgba(11, 27, 61, 0.03);">
         <div class="card-body p-3 p-md-4">
-          <h6 class="fw-bold text-secondary mb-3 d-flex align-items-center gap-2">
-            <i class="bi bi-geo-alt"></i> Vincular Sucursales (Ingresa las sedes que atiende)
+          <h6 class="fw-bold mb-3 d-flex align-items-center gap-2" style="color: var(--bg-tactico);">
+            <i class="bi bi-geo-alt"></i> Vincular Puntos Operativos
           </h6>
           <div class="row g-3 align-items-end">
             <div class="col-12 col-md-4">
               <label class="form-label text-muted small fw-medium">Nombre de Sede</label>
-              <input type="text" class="form-control bg-white py-2"
-                [(ngModel)]="nuevaSucursalTemporal.nombreSucursal"
-                name="tempNombre" placeholder="Ej. Santa Anita">
+              <input type="text" class="form-control bg-white py-2 shadow-sm border-0"
+                [(ngModel)]="nuevaSucursalTemporal.nombreSucursal" name="tempNombre" placeholder="Ej. Santa Anita">
             </div>
             <div class="col-12 col-md-6">
               <label class="form-label text-muted small fw-medium">Dirección de Local</label>
-              <input type="text" class="form-control bg-white py-2"
-                [(ngModel)]="nuevaSucursalTemporal.direccion"
-                name="tempDireccion" placeholder="Ej. Av. Metropolitana 456">
+              <input type="text" class="form-control bg-white py-2 shadow-sm border-0"
+                [(ngModel)]="nuevaSucursalTemporal.direccion" name="tempDireccion" placeholder="Ej. Av. Metropolitana 456">
             </div>
             <div class="col-12 col-md-2">
-              <button type="button" class="btn btn-dark w-100 py-2 fw-semibold d-flex align-items-center justify-content-center gap-1"
-                (click)="agregarSucursalALaCola()">
+              <button type="button" class="btn w-100 py-2 fw-semibold d-flex align-items-center justify-content-center gap-1 shadow-sm text-white"
+                style="background-color: var(--bg-tactico);" (click)="agregarSucursalALaCola()">
                 <i class="bi bi-plus-lg"></i> Añadir
               </button>
             </div>
           </div>
 
           @if (nuevoCliente.sucursales && nuevoCliente.sucursales.length > 0) {
-          <div class="mt-4 border-top pt-3">
-            <span class="form-label text-secondary small d-block mb-2 fw-bold">
-              Lista de sucursales listas para guardar:
-            </span>
+          <div class="mt-4 pt-3" style="border-top: 1px dashed rgba(11, 27, 61, 0.1);">
+            <span class="form-label text-secondary small d-block mb-2 fw-bold">Lista de sucursales a guardar:</span>
             <div class="d-flex flex-wrap gap-2">
               @for (s of nuevoCliente.sucursales; track $index) {
-              <span class="badge bg-white text-primary border border-primary border-opacity-20 px-3 py-2 rounded-3 text-start shadow-sm d-flex align-items-center gap-2">
-                <i class="bi bi-building"></i> 
-                <span>
-                  <strong>{{ s.nombreSucursal }}</strong> - <span class="text-dark fw-light">{{ s.direccion }}</span>
-                </span>
+              <span class="badge bg-white px-3 py-2 rounded-3 text-start shadow-sm d-flex align-items-center gap-2" style="color: var(--bg-tactico); border: 1px solid rgba(11, 27, 61, 0.1);">
+                <i class="bi bi-building text-muted"></i> 
+                <span><strong>{{ s.nombreSucursal }}</strong> - <span class="fw-light">{{ s.direccion }}</span></span>
               </span>
               }
             </div>
@@ -144,12 +136,10 @@
         </div>
       </div>
 
-      <div class="d-flex flex-column flex-sm-row justify-content-end gap-2 mt-4 pt-3 border-top">
-        <button type="button" class="btn btn-light px-4 py-2.5 fw-semibold w-100 w-sm-auto"
-          (click)="resetFormularioEmpresa()">Cancelar</button>
-        <button type="submit" class="btn text-white px-5 py-2.5 fw-bold shadow-sm w-100 w-sm-auto d-flex align-items-center justify-content-center gap-2"
-          style="background-color: #1a368e;">
-          <i class="bi bi-save"></i> Guardar Cliente Corporativo
+      <div class="d-flex flex-column flex-sm-row justify-content-end gap-2 mt-4 pt-3 border-top border-opacity-10">
+        <button type="button" class="btn btn-light px-4 py-2.5 fw-semibold w-100 w-sm-auto" (click)="resetFormularioEmpresa()">Cancelar</button>
+        <button type="submit" class="btn btn-golden px-5 py-2.5 w-100 w-sm-auto d-flex align-items-center justify-content-center gap-2">
+          <i class="bi bi-save"></i> Guardar Cliente
         </button>
       </div>
     </form>
@@ -159,70 +149,77 @@
 
 @if (isModalOpen) {
 <div class="modal-backdrop-custom d-flex align-items-center justify-content-center animate-fade-in" 
-     style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 1055; background-color: rgba(0,0,0,0.6);" 
+     style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 1055; background-color: rgba(11, 27, 61, 0.6); backdrop-filter: blur(3px);" 
      (click)="cerrarModal()">
+  
   <div class="modal-dialog-custom w-100 bg-white border-0 rounded-4 shadow-lg overflow-hidden animate-slide-up" 
        style="max-width: 800px; max-height: 90vh; display: flex; flex-direction: column;" 
        (click)="$event.stopPropagation()">
     
-    <div class="modal-header border-bottom border-light p-3 p-md-4 d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-3">
+    <div class="modal-header border-bottom border-light p-3 p-md-4 d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-3" style="background-color: var(--bg-app);">
       <div>
-        <span class="text-uppercase font-monospace text-primary fw-bold px-2 py-1 bg-primary bg-opacity-10 rounded-2 small d-inline-flex align-items-center gap-1" style="font-size: 0.75rem; letter-spacing: 0.5px;">
+        <span class="text-uppercase font-monospace fw-bold px-2 py-1 rounded-2 small d-inline-flex align-items-center gap-1 shadow-sm" 
+              style="font-size: 0.75rem; letter-spacing: 0.5px; background-color: rgba(245, 166, 35, 0.15); color: #b37300;">
           <i class="bi bi-upc-scan"></i> RUC {{ empresaSeleccionada?.ruc }}
         </span>
-        <h4 class="modal-title fw-bold text-dark m-0 mt-2" style="letter-spacing: -0.5px;">{{ empresaSeleccionada?.razonSocial }}</h4>
+        <h4 class="modal-title fw-bold m-0 mt-2" style="color: var(--bg-tactico); letter-spacing: -0.5px;">{{ empresaSeleccionada?.razonSocial }}</h4>
       </div>
       <div class="d-flex gap-2 align-items-center w-100 w-sm-auto justify-content-end">
         <button type="button" class="btn btn-sm btn-outline-danger d-flex align-items-center gap-2 px-3 py-2 fw-semibold rounded-3 shadow-none text-nowrap" (click)="onEliminarClienteCorporativo(empresaSeleccionada!.id)">
           <i class="bi bi-trash"></i> <span class="d-none d-md-inline">Eliminar Cliente</span>
         </button>
-        <button type="button" class="btn-close ms-2" (click)="cerrarModal()" aria-label="Close"></button>
+        <button type="button" class="btn-close ms-2 shadow-none" (click)="cerrarModal()" aria-label="Close"></button>
       </div>
     </div>
 
     <div class="modal-body p-3 p-md-4 overflow-y-auto">
-      <div class="card border-0 rounded-4 mb-4 p-3 shadow-none" style="background-color: #f8fafc; border: 1px solid #e2e8f0 !important;">
-        <h6 class="fw-bold text-dark mb-3 d-flex align-items-center gap-2" style="font-size: 0.95rem;">
-          <span class="p-1 bg-white text-primary border rounded-3 shadow-sm fs-6 d-flex"><i class="bi bi-plus"></i></span> Agregar Nueva Sucursal
+      
+      <div class="card border-0 rounded-4 mb-4 p-3 shadow-sm" style="background-color: #ffffff; border: 1px solid rgba(11, 27, 61, 0.08) !important;">
+        <h6 class="fw-bold mb-3 d-flex align-items-center gap-2" style="font-size: 0.95rem; color: var(--bg-tactico);">
+          <span class="p-1 rounded-3 d-flex text-white" style="background-color: var(--bg-tactico);"><i class="bi bi-plus"></i></span> Agregar Nueva Sucursal
         </h6>
         <div class="row g-3 align-items-end">
           <div class="col-12 col-md-5">
             <label class="form-label text-secondary small fw-semibold">Nombre de Sede</label>
-            <input type="text" class="form-control bg-white py-2 shadow-none border-secondary border-opacity-25" [(ngModel)]="nuevaSedeIndividual.nombreSucursal" placeholder="Ej. San Miguel">
+            <input type="text" class="form-control bg-light py-2 shadow-none border-0" [(ngModel)]="nuevaSedeIndividual.nombreSucursal" placeholder="Ej. San Miguel">
           </div>
           <div class="col-12 col-md-5">
             <label class="form-label text-secondary small fw-semibold">Dirección Operativa</label>
-            <input type="text" class="form-control bg-white py-2 shadow-none border-secondary border-opacity-25" [(ngModel)]="nuevaSedeIndividual.direccion" placeholder="Ej. Av. Universitaria 1234">
+            <input type="text" class="form-control bg-light py-2 shadow-none border-0" [(ngModel)]="nuevaSedeIndividual.direccion" placeholder="Ej. Av. Universitaria 1234">
           </div>
           <div class="col-12 col-md-2">
-            <button type="button" class="btn btn-primary w-100 py-2 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-1" style="background-color: #1a368e; border: none;" (click)="onAgregarSedeSuela()">
+            <button type="button" class="btn btn-golden w-100 py-2 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-1" (click)="onAgregarSedeSuela()">
               <i class="bi bi-save"></i> <span class="d-md-none d-lg-inline">Guardar</span>
             </button>
           </div>
         </div>
       </div>
 
-      <h6 class="fw-bold text-dark mb-3 d-flex align-items-center gap-2">
-        <i class="bi bi-buildings"></i> Sucursales Activas en Sistema
-        <span class="badge rounded-pill bg-secondary bg-opacity-10 text-secondary fs-7 px-2.5 py-1 fw-bold">{{ empresaSeleccionada?.sucursales?.length || 0 }}</span>
+      <h6 class="fw-bold mb-3 d-flex align-items-center gap-2" style="color: var(--bg-tactico);">
+        <i class="bi bi-buildings text-muted"></i> Sucursales Activas
+        <span class="badge rounded-pill shadow-sm fs-7 px-2.5 py-1 fw-bold" style="background-color: var(--bg-tactico); color: white;">
+          {{ empresaSeleccionada?.sucursales?.length || 0 }}
+        </span>
       </h6>
 
-      <div class="table-responsive style-scroll rounded-3 border" style="max-height: 250px;">
+      <div class="table-responsive rounded-3 border border-secondary border-opacity-10" style="max-height: 250px;">
         <table class="table align-middle table-hover mb-0" style="min-width: 500px;">
-          <thead class="table-light text-muted small text-uppercase sticky-top" style="font-size: 0.75rem; letter-spacing: 0.5px;">
+          <thead class="text-muted small text-uppercase sticky-top" style="font-size: 0.75rem; letter-spacing: 0.5px; background-color: var(--bg-app);">
             <tr>
-              <th class="ps-4 py-2.5">Nombre Sucursal</th>
-              <th class="py-2.5">Dirección</th>
-              <th class="text-center py-2.5" style="width: 100px;">Acción</th>
+              <th class="ps-4 py-2.5 border-0">Nombre Sucursal</th>
+              <th class="py-2.5 border-0">Dirección</th>
+              <th class="text-center py-2.5 border-0" style="width: 100px;">Acción</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody class="border-top-0">
             @for (s of empresaSeleccionada?.sucursales; track s.id) {
             <tr>
-              <td class="ps-4 fw-bold text-dark">{{ s.nombreSucursal }}</td>
+              <td class="ps-4 fw-bold" style="color: var(--bg-tactico);">{{ s.nombreSucursal }}</td>
               <td class="text-secondary fs-6 fw-light">{{ s.direccion }}</td>
               <td class="text-center">
-                <button type="button" class="btn btn-sm btn-light text-danger rounded-circle p-0 d-inline-flex align-items-center justify-content-center shadow-sm" style="width: 32px; height: 32px; border: 1px solid #fee2e2;" (click)="onEliminarSede(s.id)" title="Eliminar Sucursal">
+                <button type="button" class="btn btn-sm btn-light text-danger rounded-circle p-0 d-inline-flex align-items-center justify-content-center shadow-sm transition-all" 
+                  style="width: 32px; height: 32px; border: 1px solid #fee2e2;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'"
+                  (click)="onEliminarSede(s.id)" title="Eliminar Sucursal">
                   <i class="bi bi-trash-fill"></i>
                 </button>
               </td>
@@ -230,8 +227,8 @@
             } @empty {
             <tr>
               <td colspan="3" class="text-center py-5 text-muted fw-light">
-                <i class="bi bi-info-circle fs-3 d-block mb-2 opacity-50"></i>
-                Esta empresa aún no cuenta con puntos operativos registrados.
+                <i class="bi bi-info-circle fs-3 d-block mb-2 opacity-25"></i>
+                Esta empresa aún no cuenta con puntos operativos.
               </td>
             </tr>
             }
@@ -240,8 +237,8 @@
       </div>
     </div>
 
-    <div class="modal-footer border-top border-light p-3 d-flex justify-content-end mt-auto">
-      <button type="button" class="btn btn-light px-4 py-2 fw-semibold rounded-3 w-100 w-sm-auto" (click)="cerrarModal()">Cerrar Ventana</button>
+    <div class="modal-footer border-top border-light p-3 d-flex justify-content-end mt-auto" style="background-color: var(--bg-app);">
+      <button type="button" class="btn btn-light px-4 py-2 fw-semibold rounded-3 shadow-sm border border-secondary border-opacity-10" (click)="cerrarModal()">Cerrar Ventana</button>
     </div>
 
   </div>
