@@ -153,14 +153,14 @@
                 <td><small class="fw-semibold px-2 py-1 rounded" style="background-color: var(--bg-app); color: var(--texto-secundario);">{{ tarea.tipoPuesto }}</small></td>
                 <td>
                   <span class="badge px-3 py-1.5 rounded-pill text-uppercase border"
-                    [ngClass]="{
-                      'bg-light text-warning border-warning': tarea.estado === 'PENDIENTE',
-                      'bg-light text-info border-info': tarea.estado === 'EN_REVISION',
-                      'bg-success bg-opacity-10 text-success border-success': tarea.estado === 'APROBADO',
-                      'bg-danger bg-opacity-10 text-danger border-danger': tarea.estado === 'RECHAZADO' || tarea.estado === 'FALTA'
-                    }">
-                    {{ tarea.estado }}
-                  </span>
+  [ngClass]="{
+    'bg-light text-warning border-warning': tarea.estado === 'PENDIENTE',
+    'bg-light text-info border-info': tarea.estado === 'EN_REVISION',
+    'bg-success text-white border-success shadow-sm': tarea.estado === 'APROBADO',
+    'bg-danger text-white border-danger shadow-sm': tarea.estado === 'RECHAZADO' || tarea.estado === 'FALTA'
+  }">
+  {{ tarea.estado }}
+</span>
                 </td>
                 <td class="pe-4">
                   @if (tarea.urlEvidencia) {
